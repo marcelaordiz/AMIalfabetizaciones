@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfabetización Mediática e Informacional - Modelo Integrado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: none;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: #718096;
+            font-size: 16px;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .venn-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .venn-container {
+            position: relative;
+            width: 500px;
+            height: 450px;
+        }
+        
+        .description-wrapper {
+            flex: 1;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .circle {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            text-align: center;
+            padding: 20px;
+            border: 4px solid transparent;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(0, 0, 0, 0.1);
+            }
+        }
+        
+        .circle-info {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            width: 85%;
+            height: 85%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .circle:hover {
+            transform: scale(1.08) translateY(-8px);
+            z-index: 10;
+            border-width: 5px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .circle.active {
+            transform: scale(1.15) translateY(-8px);
+            z-index: 10;
+            border-width: 6px;
+            animation: none;
+        }
+        
+        #informacional {
+            top: 20px;
+            left: 130px;
+            background: rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6;
+            animation-delay: 0s;
+        }
+        
+        #informacional:hover {
+            background: rgba(59, 130, 246, 0.5);
+            transform: scale(1.08) translateY(-8px);
+        }
+        
+        #informacional.active {
+            background: rgba(59, 130, 246, 0.5);
+            transform: scale(1.15) translateY(-8px);
+        }
+        
+        #mediatica {
+            bottom: 30px;
+            left: 30px;
+            background: rgba(16, 185, 129, 0.3);
+            border-color: #10b981;
+            animation-delay: 2s;
+        }
+        
+        #mediatica:hover,
+        #mediatica.active {
+            background: rgba(16, 185, 129, 0.5);
+        }
+        
+        #digital {
+            bottom: 30px;
+            right: 30px;
+            background: rgba(245, 158, 11, 0.3);
+            border-color: #f59e0b;
+            animation-delay: 4s;
+        }
+        
+        #digital:hover,
+        #digital.active {
+            background: rgba(245, 158, 11, 0.5);
+        }
+        
+        .center-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            z-index: 5;
+            line-height: 1.3;
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+            }
+        }
+        
+        .description-panel {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 30px;
+            min-height: 320px;
+            border-left: 5px solid #cbd5e0;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        
+        .description-panel.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .description-panel.active-info {
+            border-left-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .description-panel.active-media {
+            border-left-color: #10b981;
+            background: #ecfdf5;
+        }
+        
+        .description-panel.active-digital {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+        
+        .description-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+            animation: slideInTitle 0.5s ease forwards;
+        }
+        
+        @keyframes slideInTitle {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .description-text {
+            font-size: 16px;
+            color: #4a5568;
+            line-height: 1.8;
+            animation: slideInText 0.5s ease 0.2s forwards;
+            opacity: 0;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes slideInText {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .competencias-section {
+            margin-top: 20px;
+            animation: slideInCompetencias 0.5s ease 0.4s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes slideInCompetencias {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .competencias-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .competencias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .competencia-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.5;
+            border-left: 3px solid;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        
+        .competencia-item:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .active-info .competencia-item {
+            border-left-color: #3b82f6;
+        }
+        
+        .active-media .competencia-item {
+            border-left-color: #10b981;
+        }
+        
+        .active-digital .competencia-item {
+            border-left-color: #f59e0b;
+        }
+        
+        .instruction {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+        
+        .legend-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid;
+        }
+        
+        .legend-dot.info {
+            background: rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6;
+        }
+        
+        .legend-dot.media {
+            background: rgba(16, 185, 129, 0.3);
+            border-color: #10b981;
+        }
+        
+        .legend-dot.digital {
+            background: rgba(245, 158, 11, 0.3);
+            border-color: #f59e0b;
+        }
+        
+        @media (max-width: 968px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .venn-container {
+                width: 100%;
+                max-width: 500px;
+                height: 400px;
+            }
+            
+            .circle {
+                width: 200px;
+                height: 200px;
+                font-size: 13px;
+            }
+            
+            .center-label {
+                width: 100px;
+                height: 100px;
+                font-size: 14px;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .description-panel {
+                min-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Alfabetización Mediática e Informacional (AMI)</h1>
+            <p>Un modelo integrado de competencias</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="venn-wrapper">
+                <div class="venn-container">
+                    <div class="circle" id="informacional" data-type="info">
+                        <div class="circle-info">
+                            <span>ALFABETIZACIÓN<br>INFORMACIONAL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="circle" id="mediatica" data-type="media">
+                        <div class="circle-info">
+                            <span>ALFABETIZACIÓN<br>MEDIÁTICA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="circle" id="digital" data-type="digital">
+                        <div class="circle-info">
+                            <span>ALFABETIZACIÓN<br>DIGITAL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="center-label">
+                        AMI<br>INTEGRADA
+                    </div>
+                </div>
+            </div>
+            
+            <div class="description-wrapper">
+                <div class="description-panel" id="description">
+                    <div class="description-title">Explora cada alfabetización</div>
+                    <div class="description-text">
+                        Haz clic sobre cada círculo para conocer su enfoque específico y cómo se integran para formar una competencia completa.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot info"></div>
+                <span>Informacional</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot media"></div>
+                <span>Mediática</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot digital"></div>
+                <span>Digital (transversal)</span>
+            </div>
+        </div>
+        
+        <div class="instruction">
+            💡 Las tres alfabetizaciones se entrelazan en la práctica cotidiana
+        </div>
+    </div>
+    
+    <script>
+        const descriptions = {
+            info: {
+                title: "Alfabetización Informacional",
+                text: "Se concentra en la búsqueda, selección y valoración de información confiable. Implica desarrollar criterios para distinguir fuentes rigurosas, verificar datos y comprender la calidad de la información que consumimos.",
+                competencias: [
+                    "Definir y articular las necesidades de información",
+                    "Localizar y acceder a la información",
+                    "Evaluar la información",
+                    "Organizar la información",
+                    "Hacer uso ético de la información",
+                    "Comunicar la información",
+                    "Utilizar las habilidades en TIC para el tratamiento de la información"
+                ]
+            },
+            media: {
+                title: "Alfabetización Mediática",
+                text: "Se enfoca en comprender cómo funcionan los medios de comunicación, qué intereses los atraviesan y cómo podemos participar críticamente en estos espacios. Nos ayuda a reconocer agendas, formatos y lógicas de producción mediática.",
+                competencias: [
+                    "Comprender el papel y las funciones de los medios y las empresas de comunicaciones por Internet en las sociedades democráticas",
+                    "Comprender las condiciones en las que los medios pueden cumplir sus funciones",
+                    "Evaluar críticamente el contenido de los medios a la luz de sus funciones",
+                    "Comprometerse con los medios para la expresión y la participación democrática",
+                    "Revisar las habilidades (incluidas las TIC) necesarias para producir contenido generado por los usuarios"
+                ]
+            },
+            digital: {
+                title: "Alfabetización Digital (transversal)",
+                text: "Combina estas competencias con habilidades técnicas para crear, editar y difundir contenidos. Es transversal porque atraviesa tanto la dimensión informacional como la mediática, integrando el uso consciente de tecnologías digitales.",
+                competencias: [
+                    "Uso de herramientas digitales",
+                    "Comprender la identidad digital",
+                    "Reconocer derechos digitales",
+                    "Evaluar los problemas de IA",
+                    "Mejorar la comunicación digital",
+                    "Gestionar la salud digital",
+                    "Practicar la seguridad digital"
+                ]
+            }
+        };
+        
+        const circles = document.querySelectorAll('.circle');
+        const descriptionPanel = document.getElementById('description');
+        let currentActive = null;
+        
+        // Mostrar panel inicial con animación
+        setTimeout(() => {
+            descriptionPanel.classList.add('visible');
+        }, 500);
+        
+        function renderCompetencias(competencias) {
+            return `
+                <div class="competencias-section">
+                    <div class="competencias-title">
+                        <span>🎯</span>
+                        <span>Competencias clave</span>
+                    </div>
+                    <div class="competencias-grid">
+                        ${competencias.map(comp => `
+                            <div class="competencia-item">${comp}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        circles.forEach(circle => {
+            circle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const type = this.getAttribute('data-type');
+                const desc = descriptions[type];
+                
+                // Si ya está activo, no hacer nada
+                if (currentActive === type) return;
+                
+                // Remover clase visible para reiniciar animación
+                descriptionPanel.classList.remove('visible');
+                
+                // Desactivar círculo anterior
+                circles.forEach(c => c.classList.remove('active'));
+                
+                // Activar nuevo círculo
+                this.classList.add('active');
+                currentActive = type;
+                
+                // Actualizar panel con pequeño delay para la animación
+                setTimeout(() => {
+                    descriptionPanel.className = 'description-panel active-' + type;
+                    descriptionPanel.innerHTML = `
+                        <div class="description-title">${desc.title}</div>
+                        <div class="description-text">${desc.text}</div>
+                        ${renderCompetencias(desc.competencias)}
+                    `;
+                    
+                    // Reactivar animación de entrada
+                    setTimeout(() => {
+                        descriptionPanel.classList.add('visible');
+                    }, 50);
+                }, 200);
+            });
+        });
+        
+        // Click fuera para resetear (opcional)
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.circle') && !e.target.closest('.description-panel')) {
+                circles.forEach(c => c.classList.remove('active'));
+                currentActive = null;
+                
+                descriptionPanel.classList.remove('visible');
+                
+                setTimeout(() => {
+                    descriptionPanel.className = 'description-panel';
+                    descriptionPanel.innerHTML = `
+                        <div class="description-title">Explora cada alfabetización</div>
+                        <div class="description-text">
+                            Haz clic sobre cada círculo para conocer su enfoque específico y cómo se integran para formar una competencia completa.
+                        </div>
+                    `;
+                    
+                    setTimeout(() => {
+                        descriptionPanel.classList.add('visible');
+                    }, 50);
+                }, 200);
+            }
+        });
+    </script>
+</body>
+</html>
